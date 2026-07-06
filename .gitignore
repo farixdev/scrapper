@@ -1,0 +1,29 @@
+# ---- Credentials — NEVER commit (they contain real passwords) ----
+credentials.txt
+erp_credentials.txt
+*.credentials
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- PyInstaller build artifacts ----
+build/
+dist/
+*.spec
+
+# ---- Generated at runtime ----
+folder_check_report.txt
+**/folder_check_report.txt
+chromedriver*
+*.log
+
+# ---- OS / editor ----
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

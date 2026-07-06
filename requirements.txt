@@ -1,0 +1,6 @@
+# Superior LMS Suite — desktop app dependencies
+# The UI shell uses only the Python standard library (http.server + tkinter)
+# and opens in the system's Edge/Chrome browser as an app window — no GUI toolkit.
+selenium>=4.10          # browser automation for LMS scraping
+requests>=2.28          # authenticated file downloads
+webdriver-manager>=4.0  # auto-installs the matching chromedriver

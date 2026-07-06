@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Superior LMS Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Superior University network-mandala mark (reusable sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="su-spoke">
+      <line x1="50" y1="50" x2="50" y2="15" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="50" cy="36" r="1.7" fill="currentColor"/>
+      <circle cx="50" cy="24" r="2.4" fill="currentColor"/>
+      <circle cx="50" cy="15" r="1.5" fill="currentColor"/>
+    </g>
+    <g id="su-mark">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4"/>
+      <use href="#su-spoke" transform="rotate(0 50 50)"/>
+      <use href="#su-spoke" transform="rotate(22.5 50 50)"/>
+      <use href="#su-spoke" transform="rotate(45 50 50)"/>
+      <use href="#su-spoke" transform="rotate(67.5 50 50)"/>
+      <use href="#su-spoke" transform="rotate(90 50 50)"/>
+      <use href="#su-spoke" transform="rotate(112.5 50 50)"/>
+      <use href="#su-spoke" transform="rotate(135 50 50)"/>
+      <use href="#su-spoke" transform="rotate(157.5 50 50)"/>
+      <use href="#su-spoke" transform="rotate(180 50 50)"/>
+      <use href="#su-spoke" transform="rotate(202.5 50 50)"/>
+      <use href="#su-spoke" transform="rotate(225 50 50)"/>
+      <use href="#su-spoke" transform="rotate(247.5 50 50)"/>
+      <use href="#su-spoke" transform="rotate(270 50 50)"/>
+      <use href="#su-spoke" transform="rotate(292.5 50 50)"/>
+      <use href="#su-spoke" transform="rotate(315 50 50)"/>
+      <use href="#su-spoke" transform="rotate(337.5 50 50)"/>
+      <circle cx="50" cy="50" r="4.6" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ======================================================================= -->
+<!--  LOGIN SCREEN                                                            -->
+<!-- ======================================================================= -->
+<div id="login-screen" class="login-screen">
+  <div class="login-bg">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <div class="login-card">
+    <!-- Branding panel -->
+    <div class="login-brand">
+      <div class="brand-glow"></div>
+      <div class="brand-top">
+        <div class="brand-logo">
+          <svg class="su-logo" viewBox="0 0 100 100" width="34" height="34"><use href="#su-mark"/></svg>
+        </div>
+        <span class="brand-name">Superior<span>University</span></span>
+      </div>
+
+      <div class="brand-hero">
+        <h1>Your LMS,<br/><span class="grad-text">automated.</span></h1>
+        <p>Scrape courses, organise folders and keep every task perfectly filed — all from one beautiful desktop workspace.</p>
+      </div>
+
+      <ul class="brand-points">
+        <li><span class="dot"></span> One-click course scraping</li>
+        <li><span class="dot"></span> Smart folder checker &amp; fixer</li>
+        <li><span class="dot"></span> Auto folder renaming</li>
+      </ul>
+
+      <div class="brand-foot">v1.0 · Desktop Edition</div>
+    </div>
+
+    <!-- Form panel -->
+    <div class="login-form">
+      <div class="form-inner">
+        <h2>Welcome back</h2>
+        <p class="form-sub">Sign in with your Superior LMS account to begin.</p>
+
+        <form id="login-form" autocomplete="off">
+          <label class="field">
+            <span class="field-label">University Email / Username</span>
+            <span class="input-wrap">
+              <svg class="input-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+              <input id="username" type="text" placeholder="name.id@superior.edu.pk" required />
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Password</span>
+            <span class="input-wrap">
+              <svg class="input-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="password" type="password" placeholder="••••••••" required />
+              <button type="button" id="toggle-pw" class="pw-toggle" title="Show / hide password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </span>
+          </label>
+
+          <label class="remember">
+            <input type="checkbox" id="remember" checked />
+            <span class="check"></span>
+            <span>Remember me on this device</span>
+          </label>
+
+          <button type="submit" id="login-btn" class="btn btn-primary btn-block">
+            <span class="btn-label">Sign In</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <div id="login-error" class="form-error"></div>
+        </form>
+
+        <button id="skip-login" class="link-skip" type="button">Continue without signing in · folder tools only</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ======================================================================= -->
+<!--  APP SHELL                                                               -->
+<!-- ======================================================================= -->
+<div id="app-shell" class="app-shell hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="brand-logo sm">
+        <svg class="su-logo" viewBox="0 0 100 100" width="26" height="26"><use href="#su-mark"/></svg>
+      </div>
+      <span class="brand-name">Superior<span>University</span></span>
+    </div>
+
+    <nav class="side-nav">
+      <span class="nav-title">Tools</span>
+      <button class="nav-item active" data-view="scraper">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+        <span>Course Scraper</span>
+      </button>
+      <button class="nav-item" data-view="checker">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg>
+        <span>Folder Checker</span>
+      </button>
+      <button class="nav-item" data-view="rename">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M13.5 10.5 16 13m1.5-3.5a1.4 1.4 0 0 1 2 2L15 18l-3 .5.5-3z"/></svg>
+        <span>Folder Rename</span>
+      </button>
+
+      <span class="nav-title">ERP</span>
+      <button class="nav-item" data-view="erp">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 8h4M7 12h7"/></svg>
+        <span>ERP Automation</span>
+        <span class="nav-badge" id="erp-nav-dot"></span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="user-chip" id="user-chip">
+        <div class="avatar" id="user-avatar">?</div>
+        <div class="user-meta">
+          <span class="user-name" id="user-name">Guest</span>
+          <span class="user-role" id="user-role">Not signed in</span>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn-ghost btn-block">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        <span id="logout-label">Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2 id="page-title">Course Scraper</h2>
+        <p id="page-sub">Download quizzes, assignments &amp; tasks straight into tidy folders.</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill" id="auth-pill"><span class="pill-dot"></span><span id="auth-text">Offline</span></span>
+        <button class="icon-btn" id="console-toggle" title="Toggle activity log">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+          <span class="badge" id="console-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ============ SCRAPER VIEW ============ -->
+      <section id="view-scraper" class="view">
+        <div id="scraper-locked" class="notice notice-lock hidden">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            <strong>Sign in required.</strong> The scraper needs your LMS session.
+            <button class="link-inline" id="goto-login">Sign in now →</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Config card -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Scrape configuration</h3>
+              <p>Tell the scraper where to save and what to fetch.</p>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label">Course type</label>
+              <div class="seg" id="scrape-course-type">
+                <button class="seg-btn active" data-val="theory">Theory</button>
+                <button class="seg-btn" data-val="lab">Lab</button>
+              </div>
+            </div>
+
+            <div class="field-row" id="scrape-what-row">
+              <label class="field-label">What to scrape</label>
+              <div class="seg seg-wrap" id="scrape-what"><!-- options rendered by app.js --></div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label">Course search (Department-Section)</label>
+              <input class="text-input" id="scrape-query" type="text" placeholder="e.g. AI-4C" />
+            </div>
+
+            <div class="field-row">
+              <label class="field-label">Download location</label>
+              <div class="folder-pick">
+                <input class="text-input" id="scrape-folder" type="text" placeholder="No folder selected" readonly />
+                <button class="btn btn-soft" id="scrape-pick">Browse</button>
+              </div>
+            </div>
+
+            <label class="switch-row">
+              <span>
+                <strong>Folder already exists</strong>
+                <em>Skip creating the folder structure.</em>
+              </span>
+              <span class="switch"><input type="checkbox" id="scrape-hasfolder" /><span class="slider"></span></span>
+            </label>
+
+            <label class="switch-row">
+              <span>
+                <strong>Rename downloaded files</strong>
+                <em>Use session / section / subject / department labels.</em>
+              </span>
+              <span class="switch"><input type="checkbox" id="scrape-rename" /><span class="slider"></span></span>
+            </label>
+
+            <div id="rename-fields" class="rename-grid hidden">
+              <label class="field mini"><span class="field-label">Section</span><input class="text-input" id="lbl-section" placeholder="SE, 6C…" /></label>
+              <label class="field mini"><span class="field-label">Session</span><input class="text-input" id="lbl-session" placeholder="F26…" /></label>
+              <label class="field mini"><span class="field-label">Subject</span><input class="text-input" id="lbl-subject" placeholder="OOP…" /></label>
+              <label class="field mini"><span class="field-label">Department</span><input class="text-input" id="lbl-dept" placeholder="AI…" /></label>
+            </div>
+          </div>
+
+          <!-- Run card -->
+          <div class="card card-run">
+            <div class="card-head">
+              <h3>Run</h3>
+              <p>Start the automation and watch progress live.</p>
+            </div>
+
+            <div class="run-visual">
+              <div class="progress-ring" id="progress-ring">
+                <svg viewBox="0 0 120 120">
+                  <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                  <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"/>
+                </svg>
+                <div class="ring-center">
+                  <span class="ring-pct" id="ring-pct">0%</span>
+                  <span class="ring-sub" id="ring-count">0 / 0</span>
+                </div>
+              </div>
+              <div class="run-status" id="run-status">Idle — ready when you are.</div>
+            </div>
+
+            <div class="run-actions">
+              <button class="btn btn-primary btn-block" id="scrape-start">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8z"/></svg>
+                <span>Start scraping</span>
+              </button>
+              <button class="btn btn-danger btn-block hidden" id="scrape-stop">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                <span>Stop</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CHECKER VIEW ============ -->
+      <section id="view-checker" class="view hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3>Check a course folder</h3>
+            <p>Verify all required folders &amp; file counts exist for the selected course type.</p>
+          </div>
+          <div class="inline-controls">
+            <div class="seg" id="check-course-type">
+              <button class="seg-btn active" data-val="theory">Theory</button>
+              <button class="seg-btn" data-val="lab">Lab</button>
+            </div>
+            <div class="folder-pick grow">
+              <input class="text-input" id="check-folder" type="text" placeholder="Select the course folder…" readonly />
+              <button class="btn btn-soft" id="check-pick">Browse</button>
+            </div>
+            <button class="btn btn-primary" id="check-run">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Run check</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="check-empty" class="empty-state">
+          <div class="empty-ill">
+            <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg>
+          </div>
+          <h4>No results yet</h4>
+          <p>Pick a folder and run a check to see a full breakdown here.</p>
+        </div>
+
+        <div id="check-results" class="hidden">
+          <div class="stat-row" id="check-stats"></div>
+          <div class="grid-2 gap">
+            <div class="card">
+              <div class="card-head compact"><h3>Folders &amp; files</h3></div>
+              <div class="tree" id="check-tree"></div>
+            </div>
+            <div class="card">
+              <div class="card-head compact"><h3>Issues</h3><button class="btn btn-soft sm" id="check-fix">Create missing folders</button></div>
+              <div class="issues" id="check-issues"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RENAME VIEW ============ -->
+      <section id="view-rename" class="view hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3>Normalise folder names</h3>
+            <p>Scan a folder and rename messy sub-folders to their correct standard names.</p>
+          </div>
+          <div class="inline-controls">
+            <div class="seg" id="rename-course-type">
+              <button class="seg-btn active" data-val="theory">Theory</button>
+              <button class="seg-btn" data-val="lab">Lab</button>
+            </div>
+            <div class="folder-pick grow">
+              <input class="text-input" id="rename-folder" type="text" placeholder="Select the course folder…" readonly />
+              <button class="btn btn-soft" id="rename-pick">Browse</button>
+            </div>
+            <button class="btn btn-primary" id="rename-scan">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Scan</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="rename-empty" class="empty-state">
+          <div class="empty-ill">
+            <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M13.5 10.5 16 13m1.5-3.5a1.4 1.4 0 0 1 2 2L15 18l-3 .5.5-3z"/></svg>
+          </div>
+          <h4>Nothing scanned yet</h4>
+          <p>Choose a folder and scan to preview suggested renames.</p>
+        </div>
+
+        <div id="rename-results" class="hidden">
+          <div class="card">
+            <div class="card-head compact">
+              <h3><span id="rename-count">0</span> suggested rename(s)</h3>
+              <div class="head-actions">
+                <button class="btn-ghost sm" id="rename-toggle-all">Select all</button>
+                <button class="btn btn-primary sm" id="rename-apply">Apply selected</button>
+              </div>
+            </div>
+            <div class="rename-list" id="rename-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ERP AUTOMATION VIEW ============ -->
+      <section id="view-erp" class="view hidden">
+
+        <!-- Not signed in to ERP -->
+        <div id="erp-locked">
+          <div class="empty-state">
+            <div class="empty-ill">
+              <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h4>ERP sign-in required</h4>
+            <p>Automate your ERP tasks with your Superior ERP account.<br/>A separate browser window will open for ERP.</p>
+            <button class="btn btn-primary" id="erp-signin-btn" style="margin-top:18px">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
+              <span>Sign in to ERP</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Signed in: tool menu -->
+        <div id="erp-home" class="hidden">
+          <div class="erp-tools">
+            <button class="erp-tool-card" id="erp-open-assess">
+              <div class="tool-ico">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <div class="tool-body">
+                <h3>Create Assessments</h3>
+                <p>Fetch your ERP classes, set weightages, and auto-create assessments.</p>
+              </div>
+              <svg class="tool-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Create Assessments flow -->
+        <div id="erp-assess" class="hidden">
+          <div class="card">
+            <div class="card-head compact">
+              <div>
+                <h3>Create Assessments</h3>
+                <p>Select the classes to configure, set the weightages, then create.</p>
+              </div>
+              <div class="head-actions">
+                <button class="btn-ghost sm" id="erp-back">Back</button>
+                <button class="btn-ghost sm" id="erp-refresh">Refresh classes</button>
+              </div>
+            </div>
+            <div class="erp-toolbar">
+              <button class="btn-ghost sm" id="erp-select-all">Select all</button>
+              <span class="erp-status" id="erp-classes-status">No classes loaded yet.</span>
+            </div>
+            <div class="erp-grid" id="erp-classes"></div>
+          </div>
+
+          <!-- weightage config (shown when >=1 selected) -->
+          <div class="card hidden" id="erp-weightage">
+            <div class="card-head">
+              <h3>Assessment weightages</h3>
+              <p>Applied to <strong><span id="erp-sel-count">0</span></strong> selected class(es). The total must equal <strong>100%</strong>. Leave any component at 0 to skip it.</p>
+            </div>
+
+            <div class="wt-grid">
+              <div class="wt-item"><label>Mid term</label><div class="wt-inputs"><input type="number" min="0" max="100" step="0.5" id="wt-midterm" value="20"><span class="wt-pct">%</span></div></div>
+              <div class="wt-item"><label>Final</label><div class="wt-inputs"><input type="number" min="0" max="100" step="0.5" id="wt-final" value="40"><span class="wt-pct">%</span></div></div>
+              <div class="wt-item"><label>Quiz <span class="wt-hint">weightage × count</span></label><div class="wt-inputs"><input type="number" min="0" max="100" step="0.5" id="wt-quiz" value="0"><span class="wt-pct">%</span><span class="wt-x">×</span><input type="number" class="wt-count" min="1" id="wt-quiz-count" value="1" title="Number of quizzes"></div></div>
+              <div class="wt-item"><label>Assignment <span class="wt-hint">weightage × count</span></label><div class="wt-inputs"><input type="number" min="0" max="100" step="0.5" id="wt-assignment" value="0"><span class="wt-pct">%</span><span class="wt-x">×</span><input type="number" class="wt-count" min="1" id="wt-assignment-count" value="1" title="Number of assignments"></div></div>
+              <div class="wt-item"><label>Presentation</label><div class="wt-inputs"><input type="number" min="0" max="100" step="0.5" id="wt-presentation" value="0"><span class="wt-pct">%</span></div></div>
+              <div class="wt-item"><label>Project</label><div class="wt-inputs"><input type="number" min="0" max="100" step="0.5" id="wt-project" value="0"><span class="wt-pct">%</span></div></div>
+              <div class="wt-item"><label>Viva</label><div class="wt-inputs"><input type="number" min="0" max="100" step="0.5" id="wt-viva" value="0"><span class="wt-pct">%</span></div></div>
+              <div class="wt-item"><label>Class participation</label><div class="wt-inputs"><input type="number" min="0" max="100" step="0.5" id="wt-classParticipation" value="0"><span class="wt-pct">%</span></div></div>
+            </div>
+
+            <div class="wt-foot">
+              <label class="switch-row wt-switch">
+                <span>
+                  <strong>Visible to students</strong>
+                  <em>Toggle the OBE student-visibility switch on each assessment.</em>
+                </span>
+                <span class="switch"><input type="checkbox" id="erp-visible" checked /><span class="slider"></span></span>
+              </label>
+              <div class="wt-total-box" id="wt-total-box">
+                <span class="wt-total-label">Total</span>
+                <span class="wt-total-val"><span id="wt-total">0</span>%</span>
+              </div>
+              <button class="btn btn-primary" id="erp-create-btn" disabled>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Create assessments</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /content -->
+
+    <!-- ===== Activity log console dock ===== -->
+    <div id="console" class="console collapsed">
+      <div class="console-head" id="console-head">
+        <div class="console-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+          <span>Activity Log</span>
+          <span class="live-dot" id="live-dot"></span>
+          <span class="console-hint">click to open</span>
+        </div>
+        <div class="console-tools">
+          <button class="mini-btn" id="console-clear" title="Clear log">Clear</button>
+          <button class="mini-btn" id="console-expand" title="Show / hide log">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="console-body" id="console-body">
+        <div class="log-line log-info"><span class="log-time">--:--:--</span><span class="log-msg">Ready. Waiting for actions…</span></div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app-shell -->
+
+
+<!-- ======================================================================= -->
+<!--  OVERLAYS                                                                -->
+<!-- ======================================================================= -->
+<div id="loader" class="loader-overlay hidden">
+  <div class="loader-card">
+    <div class="spinner"><span></span><span></span><span></span></div>
+    <div class="loader-text" id="loader-text">Working…</div>
+    <div class="loader-sub" id="loader-sub"></div>
+  </div>
+</div>
+
+<div id="modal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <h3 id="modal-title">Are you sure?</h3>
+    <p id="modal-body">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="erp-login-modal" class="modal-overlay hidden">
+  <div class="modal-card erp-login-card">
+    <div class="erp-login-head">
+      <div class="brand-logo sm erp-modal-logo">
+        <svg class="su-logo" viewBox="0 0 100 100" width="26" height="26"><use href="#su-mark"/></svg>
+      </div>
+      <div>
+        <h3>Sign in to ERP</h3>
+        <p class="erp-login-sub">erp.superior.edu.pk · opens a separate browser window</p>
+      </div>
+    </div>
+    <form id="erp-login-form" autocomplete="off">
+      <label class="field">
+        <span class="field-label">ERP Login ID</span>
+        <span class="input-wrap">
+          <svg class="input-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+          <input id="erp-login-id" type="text" placeholder="Login ID" required />
+        </span>
+      </label>
+      <label class="field">
+        <span class="field-label">Password</span>
+        <span class="input-wrap">
+          <svg class="input-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="erp-login-pw" type="password" placeholder="••••••••" required />
+        </span>
+      </label>
+      <label class="remember">
+        <input type="checkbox" id="erp-remember" checked />
+        <span class="check"></span>
+        <span>Remember me on this device</span>
+      </label>
+      <div id="erp-login-error" class="form-error"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="erp-login-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="erp-login-submit">Sign in</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
